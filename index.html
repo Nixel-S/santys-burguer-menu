@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Santy Burguer</title>
+<style>
+  :root {
+    --rojo: #e2231a;
+    --amarillo: #ffcc00;
+    --negro: #1a1210;
+    --crema: #fff6e0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: radial-gradient(circle at top, #3a1c12, var(--negro));
+    color: var(--crema);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+  .card {
+    max-width: 560px;
+    width: 100%;
+    text-align: center;
+    background: linear-gradient(160deg, #2b1510, #1a1210);
+    border: 3px solid var(--amarillo);
+    border-radius: 24px;
+    padding: 48px 32px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+  }
+  h1 {
+    font-size: 2.4rem;
+    margin: 0 0 8px;
+    color: var(--amarillo);
+    text-shadow: 2px 2px 0 var(--rojo);
+    letter-spacing: 1px;
+  }
+  p {
+    font-size: 1.1rem;
+    opacity: 0.85;
+    margin: 0 0 32px;
+  }
+  button {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: var(--negro);
+    background: var(--amarillo);
+    border: none;
+    padding: 16px 36px;
+    border-radius: 999px;
+    cursor: pointer;
+    box-shadow: 0 8px 0 var(--rojo);
+    transition: transform 0.1s ease;
+  }
+  button:active {
+    transform: translateY(6px);
+    box-shadow: 0 2px 0 var(--rojo);
+  }
+  .overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.92);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 10;
+  }
+  .overlay.abierto { display: flex; }
+  .overlay img {
+    max-width: 100%;
+    max-height: 92vh;
+    border-radius: 12px;
+    box-shadow: 0 0 40px rgba(255,204,0,0.3);
+  }
+  .cerrar {
+    position: absolute;
+    top: 20px;
+    right: 28px;
+    font-size: 2.2rem;
+    color: var(--crema);
+    cursor: pointer;
+    background: none;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+  }
+</style>
+</head>
+<body>
+  <div class="card">
+    <h1>🍔 Santy Burguer</h1>
+    <p>Bienvenido — toca el botón para ver el menú completo</p>
+    <button id="verMenu">Ver el menú</button>
+  </div>
+
+  <div class="overlay" id="overlay">
+    <button class="cerrar" id="cerrar" aria-label="Cerrar">&times;</button>
+    <img src="menu.jpeg" alt="Menú Santy Burguer">
+  </div>
+
+  <script>
+    const overlay = document.getElementById('overlay');
+    document.getElementById('verMenu').addEventListener('click', () => overlay.classList.add('abierto'));
+    document.getElementById('cerrar').addEventListener('click', () => overlay.classList.remove('abierto'));
+    overlay.addEventListener('click', (e) => { if (e.target === overlay) overlay.classList.remove('abierto'); });
+  </script>
+</body>
+</html>
